@@ -16,3 +16,49 @@
   .hero-copy{position:relative;z-index:2;max-width:min(920px,64vw)}
   .hero-badge{z-index:3}
 }
+
+/* Второй экран — ответ на вопрос «почему здесь можно спокойно лечиться»:
+   заголовок, дорожка из четырёх этапов лечения и три преимущества под ней. */
+.intro{display:block}
+.path-line{margin:34px 0 0;font:600 clamp(16px,1.5vw,22px)/1.5 Onest,sans-serif;color:var(--ink)}
+.path-line i{font-style:normal;color:var(--coral);margin:0 6px}
+.path{counter-reset:step;list-style:none;margin:58px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.path li{counter-increment:step;background:#fff;padding:26px 24px 30px;display:flex;flex-direction:column;gap:16px}
+.path li:before{content:counter(step,decimal-leading-zero);font:800 10px Manrope,Arial,sans-serif;letter-spacing:.15em;color:var(--coral)}
+.path li b{font:600 clamp(17px,1.45vw,23px)/1.25 Onest,sans-serif}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:45px;margin-top:60px}
+.benefits article{border-top:2px solid var(--blue);padding-top:22px}
+.benefits h3{margin:0 0 13px;font:600 clamp(19px,1.6vw,26px)/1.25 Onest,sans-serif;color:var(--blue)}
+.benefits p{margin:0;color:var(--muted)}
+
+/* Блок «Первый визит без неизвестности»: та же плитка этапов + кнопка записи. */
+.visit{background:var(--ice)}
+.visit .path{margin-top:60px}
+.visit-cta{margin-top:45px}
+
+/* Отзывы: три карточки вместо слайдера — блок читается сразу и без JS. */
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:55px}
+.review-item{background:var(--blue);color:#fff;padding:38px 34px;display:flex;flex-direction:column}
+.review-item blockquote{margin:22px 0 30px;font:500 clamp(17px,1.35vw,21px)/1.5 Onest,sans-serif}
+.review-item p{margin:auto 0 0;font-size:11px}
+.review-item p b,.review-item p span{display:block}
+.review-item p span{margin-top:6px;color:#bfcae5}
+
+/* Врачи: портреты вертикальные, поэтому на десктопе фото становится колонкой
+   во всю высоту карточки — иначе от лица остаётся узкая полоса. */
+.doctor-grid article.doctor-card p.doctor-about{margin-top:15px;color:var(--ink)}
+@media(min-width:981px){
+  .doctor-grid article.doctor-card{display:grid;grid-template-columns:300px 1fr;align-items:stretch}
+  .doctor-grid article.doctor-card>img{height:100%;min-height:430px;object-position:center 12%}
+}
+@media(max-width:980px){
+  .path{grid-template-columns:repeat(2,1fr)}
+  .benefits{grid-template-columns:1fr;gap:30px}
+  .review-grid{grid-template-columns:1fr}
+  .doctor-grid article.doctor-card>img{height:430px;object-position:center 12%}
+}
+@media(max-width:620px){
+  .path{grid-template-columns:1fr}
+  .review-item{padding:28px 24px}
+  .doctor-grid article.doctor-card>img{height:360px}
+}

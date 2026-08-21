@@ -1,13 +1,7 @@
-const reviews=[
- {name:'Екатерина Киселева',date:'28 мая 2025',text:'Огромная благодарность Тимуру, замечательный доктор. Лечение прошло безболезненно и быстро, советую!'},
- {name:'Кирилл Антонов',date:'27 июля 2024',text:'Отличная стоматология! Врач всегда приветлив, выслушает и подскажет, что и в каком порядке лечить. В кабинете и на ресепшене чисто.'},
- {name:'Денис Д.',date:'22 октября 2023',text:'Очень чуткий и аккуратный стоматолог, человеческое отношение и профессионализм. Теперь планирую лечить зубы только здесь.'},
- {name:'Наталья',date:'26 марта 2023',text:'Вы не просто помогли в сложной ситуации — вы вернули качество полноценной жизни. Спасибо вам огромное!'},
- {name:'Эл К.',date:'6 сентября 2023',text:'Отличная стоматология, врачи грамотные и отзывчивые, приятные цены и качество.'}
-];
-let reviewIndex=0;const reviewText=document.querySelector('.review-text'),reviewName=document.querySelector('.review-name'),reviewDate=document.querySelector('.review-date'),reviewCount=document.querySelector('.review-count');
-function renderReview(){const r=reviews[reviewIndex];reviewText.textContent=r.text;reviewName.textContent=r.name;reviewDate.textContent=r.date;reviewCount.textContent=`${String(reviewIndex+1).padStart(2,'0')} / ${String(reviews.length).padStart(2,'0')}`}
-document.querySelector('.review-prev').onclick=()=>{reviewIndex=(reviewIndex-1+reviews.length)%reviews.length;renderReview()};document.querySelector('.review-next').onclick=()=>{reviewIndex=(reviewIndex+1)%reviews.length;renderReview()};renderReview();
+// Отзывы теперь лежат прямо в разметке (три карточки в index.html) — слайдер не нужен.
+// Ещё два реальных отзыва с Яндекс Карт, если понадобятся:
+// Наталья, 26 марта 2023 — «Вы не просто помогли в сложной ситуации — вы вернули качество полноценной жизни. Спасибо вам огромное!»
+// Эл К., 6 сентября 2023 — «Отличная стоматология, врачи грамотные и отзывчивые, приятные цены и качество.»
 
 const menuBtn=document.querySelector('.menu-btn'),nav=document.querySelector('.nav');menuBtn.onclick=()=>{nav.classList.toggle('open');menuBtn.textContent=nav.classList.contains('open')?'×':'☰'};nav.onclick=()=>{nav.classList.remove('open');menuBtn.textContent='☰'};
 
